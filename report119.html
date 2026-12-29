@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>119 模拟报警｜消防小卫士</title>
+  <link rel="stylesheet" href="assets/styles.css">
+  <script src="assets/common.js" defer></script>
+</head>
+<body data-page="report119">
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">🔥</span>
+        <span class="brand-text">
+          <strong>消防小卫士</strong>
+          <span>冬季家庭安全互动课堂</span>
+        </span>
+      </a>
+      <nav class="topnav" aria-label="课堂导航">
+        <a class="nav-link" href="hazards.html">隐患排查</a>
+        <a class="nav-link" href="escape.html">逃生挑战</a>
+        <a class="nav-link" href="report119.html" data-nav="report119">模拟报警</a>
+        <a class="nav-link" href="quiz.html">知识问答</a>
+      </nav>
+      <div class="top-actions">
+        <button class="icon-btn" type="button" data-fullscreen aria-label="进入全屏" title="进入全屏">⛶</button>
+      </div>
+    </header>
+
+    <main>
+      <div class="page-heading">
+        <div>
+          <p class="eyebrow">关卡 03 · 清楚求救</p>
+          <h1>119 模拟报警</h1>
+          <p>和模拟接警员完成一次电话沟通。你的目标不是说得快，而是让对方准确知道“去哪里、发生了什么、有没有人被困”。</p>
+        </div>
+        <div class="page-tools">
+          <a class="btn secondary" href="index.html">返回首页</a>
+          <button class="btn ghost" type="button" id="restartButton">重新模拟</button>
+        </div>
+      </div>
+
+      <div class="phone-layout">
+        <aside class="panel scenario-card">
+          <div>
+            <span class="fiction-tag">🧪 课堂虚构场景</span>
+            <h2>请根据以下信息报警</h2>
+            <p>你已经撤到楼下安全位置，家人仍在屋内，需要立即求助。</p>
+          </div>
+          <div class="fact-list">
+            <div class="fact"><span aria-hidden="true">📍</span><span><strong>地址：</strong>莲花社区 6 栋 2 单元 5 楼 502 室</span></div>
+            <div class="fact"><span aria-hidden="true">🍳</span><span><strong>火情：</strong>厨房油锅起火，火势正在扩大，浓烟已进入客厅</span></div>
+            <div class="fact"><span aria-hidden="true">🧓</span><span><strong>人员：</strong>一位行动不便的家人还在客厅附近</span></div>
+            <div class="fact"><span aria-hidden="true">📞</span><span><strong>回拨号：</strong>0000-0000-0000（模拟占位号）</span></div>
+          </div>
+          <div class="phone-warning">
+            本页是课堂模拟，不会调用拨号功能。现实中不要拨打 119 做演练或开玩笑。
+          </div>
+        </aside>
+
+        <section class="panel call-panel" aria-label="模拟接警对话">
+          <div class="call-screen" id="callScreen">
+            <div class="call-wait" id="callWait">
+              <div>
+                <div class="phone-orb" aria-hidden="true">☎️</div>
+                <h2>模拟接警席</h2>
+                <p>点击后会进入课堂对话，不会连接真实电话。</p>
+                <button class="btn" type="button" id="startCallButton">开始模拟报警</button>
+              </div>
+            </div>
+            <div class="chat-log" id="chatLog" hidden></div>
+          </div>
+
+          <div class="call-reply" id="callReply" hidden>
+            <div class="operator-prompt">
+              <div class="operator-avatar" aria-hidden="true">🧑‍🚒</div>
+              <div>
+                <strong id="operatorTitle">模拟接警员</strong>
+                <span id="operatorTip">请用一句完整的话回答。</span>
+              </div>
+            </div>
+            <div class="reply-options" id="replyOptions"></div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="footer-note">119 模拟报警 · 页面不会连接电话网络</footer>
+  </div>
+
+  <div class="result-modal" id="resultModal" role="dialog" aria-modal="true" aria-labelledby="resultTitle">
+    <div class="result-card">
+      <div class="result-icon" aria-hidden="true">📞</div>
+      <h2 id="resultTitle">模拟通话完成</h2>
+      <p id="resultMessage"></p>
+      <div class="result-stats">
+        <div class="result-stat"><strong id="resultScore">0/4</strong><span>信息完整</span></div>
+        <div class="result-stat"><strong>4 句</strong><span>报警要点</span></div>
+        <div class="result-stat"><strong id="resultLevel">清晰</strong><span>表达等级</span></div>
+      </div>
+      <div class="result-actions">
+        <button class="btn secondary" type="button" id="modalRestart">再说一次</button>
+        <a class="btn" href="quiz.html">进入知识问答 →</a>
+        <a class="btn ghost" href="index.html">返回首页</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const storage = window.FireClassroom;
+      const stages = [
+        {
+          prompt: "您好，这里是模拟 119 接警中心。请先告诉我，火灾发生在什么具体位置？",
+          tip: "先说小区、楼栋、单元、楼层和房间号。",
+          options: [
+            {
+              text: "莲花社区 6 栋 2 单元 5 楼 502 室。",
+              quality: "good",
+              feedback: "地址完整。接警员可以据此确定救援地点。",
+            },
+            {
+              text: "就在莲花社区附近，你们导航一下吧。",
+              quality: "weak",
+              feedback: "信息太笼统。只说“附近”会耽误定位，应说清楼栋、楼层和房间号。",
+            },
+            {
+              text: "我家着火了，快来！",
+              quality: "weak",
+              feedback: "“我家”不是地址。先说出能让人找到现场的详细位置。",
+            },
+          ],
+        },
+        {
+          prompt: "收到。请继续说明：哪里起火，烧的是什么，火势和烟雾情况怎样？",
+          tip: "说清具体位置、燃烧物，以及火势或烟雾有没有扩大。",
+          options: [
+            {
+              text: "厨房的油锅起火，火势正在扩大，浓烟已经进入客厅。",
+              quality: "good",
+              feedback: "起火位置、燃烧物、火势变化和烟雾范围都说清楚了。",
+            },
+            {
+              text: "厨房着火了。",
+              quality: "weak",
+              feedback: "还缺少烧的是什么、火有多大、烟雾到了哪里这些关键情况。",
+            },
+            {
+              text: "火好像很大，具体我也不清楚。",
+              quality: "weak",
+              feedback: "能观察到什么就准确说什么，不要用“好像”猜测。这里应说明油锅、火势和浓烟范围。",
+            },
+          ],
+        },
+        {
+          prompt: "明白。现场有没有人员被困？一共有几人，大概在哪里？",
+          tip: "有人被困要说人数和位置；不知道时明确说不确定。",
+          options: [
+            {
+              text: "有一位行动不便的家人还没出来，她就在客厅附近。",
+              quality: "good",
+              feedback: "人数、行动能力和大致位置都很实用，救援人员能提前准备。",
+            },
+            {
+              text: "应该没人吧，我没注意。",
+              quality: "weak",
+              feedback: "不确定时不要猜“没人”。根据已经知道的情况，应明确说还有一位行动不便的家人。",
+            },
+            {
+              text: "我不知道，能不能赶快挂电话？",
+              quality: "weak",
+              feedback: "被困信息非常重要，不要急着挂断。把你知道的人数、位置和行动情况说清楚。",
+            },
+          ],
+        },
+        {
+          prompt: "最后，请留下一个可以回拨的联系电话，并保持电话畅通。",
+          tip: "留下有效联系方式，按接警员提示行动。",
+          options: [
+            {
+              text: "我的模拟联系电话是 0000-0000-0000，我会保持联系。",
+              quality: "good",
+              feedback: "留下回拨方式很有必要。现实中不要自行挂断，要听接警员的后续提示。",
+            },
+            {
+              text: "不用留了，你们直接过来就行。",
+              quality: "weak",
+              feedback: "救援人员可能需要回拨确认位置或火情，不能拒绝留下有效联系方式。",
+            },
+            {
+              text: "我先把电话挂了，准备拍视频。",
+              quality: "weak",
+              feedback: "报警时不要拍视频，也不要擅自挂断。保持通话畅通，按接警员提示提供信息。",
+            },
+          ],
+        },
+      ];
+
+      let stageIndex = 0;
+      let score = 0;
+      let locked = false;
+      let answers = [];
+
+      const chatLog = document.getElementById("chatLog");
+      const callReply = document.getElementById("callReply");
+      const replyOptions = document.getElementById("replyOptions");
+      const callScreen = document.getElementById("callScreen");
+
+      function scrollChat() {
+        callScreen.scrollTop = callScreen.scrollHeight;
+      }
+
+      function addBubble(role, text, extraClass = "") {
+        const bubble = document.createElement("div");
+        bubble.className = `bubble ${role} ${extraClass}`.trim();
+        if (role === "feedback") {
+          bubble.innerHTML = text;
+        } else {
+          bubble.textContent = text;
+        }
+        chatLog.appendChild(bubble);
+        scrollChat();
+      }
+
+      function renderStage() {
+        locked = false;
+        const stage = stages[stageIndex];
+        addBubble("operator", `模拟接警员：${stage.prompt}`);
+        document.getElementById("operatorTip").textContent = stage.tip;
+        replyOptions.innerHTML = "";
+
+        stage.options.forEach((option, index) => {
+          const button = document.createElement("button");
+          button.className = "reply-option";
+          button.type = "button";
+          button.textContent = `${String.fromCharCode(65 + index)}. ${option.text}`;
+          button.addEventListener("click", () => answerStage(index));
+          replyOptions.appendChild(button);
+        });
+        callReply.hidden = false;
+      }
+
+      function answerStage(optionIndex) {
+        if (locked) return;
+        locked = true;
+        const stage = stages[stageIndex];
+        const option = stage.options[optionIndex];
+        const isGood = option.quality === "good";
+        if (isGood) score += 1;
+        answers.push({ stage: stageIndex, good: isGood });
+
+        addBubble("caller", option.text);
+        addBubble(
+          "feedback",
+          `<strong>${isGood ? "✓ 接警员听懂了" : "△ 信息还可以更清楚"}</strong>${storage.escapeHtml(option.feedback)}`,
+          isGood ? "good" : "weak",
+        );
+        replyOptions.innerHTML = "";
+        callReply.hidden = true;
+
+        if (stageIndex < stages.length - 1) {
+          const continueButton = document.createElement("button");
+          continueButton.className = "btn dark";
+          continueButton.type = "button";
+          continueButton.textContent = "继续通话 →";
+          const holder = document.createElement("div");
+          holder.className = "bubble feedback";
+          holder.style.display = "flex";
+          holder.style.justifyContent = "flex-end";
+          holder.appendChild(continueButton);
+          chatLog.appendChild(holder);
+          scrollChat();
+          continueButton.addEventListener("click", () => {
+            holder.remove();
+            stageIndex += 1;
+            renderStage();
+          });
+        } else {
+          finishCall();
+        }
+      }
+
+      function finishCall() {
+        const summary =
+          "模拟接警员复述：莲花社区 6 栋 2 单元 5 楼 502 室，厨房油锅起火，火势扩大，浓烟进入客厅，一位行动不便的家人仍在客厅附近。请保持电话畅通，救援马上出发。";
+        addBubble("operator", summary);
+
+        const holder = document.createElement("div");
+        holder.className = "bubble feedback";
+        holder.style.display = "flex";
+        holder.style.justifyContent = "flex-end";
+        const finishButton = document.createElement("button");
+        finishButton.className = "btn";
+        finishButton.type = "button";
+        finishButton.textContent = "查看模拟结果 →";
+        holder.appendChild(finishButton);
+        chatLog.appendChild(holder);
+        scrollChat();
+        finishButton.addEventListener("click", showResult);
+      }
+
+      function showResult() {
+        storage.completeGame("report119", { score, total: stages.length, answers });
+        document.getElementById("resultScore").textContent = `${score}/4`;
+        document.getElementById("resultTitle").textContent = score === 4
+          ? "报警信息完整"
+          : score >= 2
+            ? "报警基本清楚"
+            : "还需要再练一次";
+        document.getElementById("resultMessage").textContent = score === 4
+          ? "你按“地址—火情—被困人员—联系方式”的顺序完成了报警，接警员可以迅速形成现场判断。"
+          : "报警时优先说清地址、起火位置和火情、是否有人被困以及回拨方式。可以重新模拟一遍。";
+        document.getElementById("resultLevel").textContent = score === 4 ? "清晰" : score >= 2 ? "基本清楚" : "需补全";
+        document.getElementById("resultModal").classList.add("open");
+        if (score >= 3) storage.confetti();
+      }
+
+      function startCall() {
+        document.getElementById("callWait").hidden = true;
+        chatLog.hidden = false;
+        chatLog.innerHTML = "";
+        stageIndex = 0;
+        score = 0;
+        answers = [];
+        renderStage();
+      }
+
+      function resetCall() {
+        document.getElementById("resultModal").classList.remove("open");
+        chatLog.innerHTML = "";
+        chatLog.hidden = true;
+        callReply.hidden = true;
+        document.getElementById("callWait").hidden = false;
+        stageIndex = 0;
+        score = 0;
+        answers = [];
+        callScreen.scrollTop = 0;
+      }
+
+      document.getElementById("startCallButton").addEventListener("click", startCall);
+      document.getElementById("restartButton").addEventListener("click", resetCall);
+      document.getElementById("modalRestart").addEventListener("click", () => {
+        resetCall();
+        startCall();
+      });
+    });
+  </script>
+</body>
+</html>
