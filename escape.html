@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>消防逃生大挑战｜消防小卫士</title>
+  <link rel="stylesheet" href="assets/styles.css">
+  <script src="assets/common.js" defer></script>
+</head>
+<body data-page="escape">
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">🔥</span>
+        <span class="brand-text">
+          <strong>消防小卫士</strong>
+          <span>冬季家庭安全互动课堂</span>
+        </span>
+      </a>
+      <nav class="topnav" aria-label="课堂导航">
+        <a class="nav-link" href="hazards.html">隐患排查</a>
+        <a class="nav-link" href="escape.html" data-nav="escape">逃生挑战</a>
+        <a class="nav-link" href="report119.html">模拟报警</a>
+        <a class="nav-link" href="quiz.html">知识问答</a>
+      </nav>
+      <div class="top-actions">
+        <button class="icon-btn" type="button" data-fullscreen aria-label="进入全屏" title="进入全屏">⛶</button>
+      </div>
+    </header>
+
+    <main>
+      <div class="page-heading">
+        <div>
+          <p class="eyebrow">关卡 02 · 逃生与避险</p>
+          <h1>消防逃生大挑战</h1>
+          <p>火场里没有一套动作可以应对所有情况。根据门外是否有浓烟、通道是否安全，选择最合理的下一步。</p>
+        </div>
+        <div class="page-tools">
+          <a class="btn secondary" href="index.html">返回首页</a>
+          <button class="btn ghost" type="button" id="restartButton">重新挑战</button>
+        </div>
+      </div>
+
+      <section class="escape-shell">
+        <div class="story-visual smoke" id="storyVisual">
+          <span class="story-step" id="storyStep">第 1 关 / 共 4 关</span>
+          <div class="story-scene">
+            <div class="story-emoji" id="storyEmoji" aria-hidden="true">🍳</div>
+            <h2 id="storyTitle">厨房出现浓烟</h2>
+            <p id="storyCaption">先判断危险，再选择行动。</p>
+          </div>
+        </div>
+
+        <article class="panel story-board" aria-live="polite">
+          <div class="step-progress" id="stepProgress" aria-hidden="true">
+            <span class="current"></span><span></span><span></span><span></span>
+          </div>
+          <span class="pill red" id="sceneTag">厨房火情</span>
+          <h2 id="questionTitle" style="margin-top:14px">你在客厅发现厨房冒出浓烟，应该怎么做？</h2>
+          <p class="scenario-text" id="questionText"></p>
+          <div class="choices" id="choices"></div>
+          <div class="answer-box" id="answerBox">
+            <strong id="answerTitle"></strong>
+            <p id="answerText"></p>
+            <div class="answer-actions">
+              <button class="btn dark" type="button" id="nextButton">下一关 →</button>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <section class="section">
+        <div class="safety-strip">
+          <blockquote>先判断：安全就撤，关门避险就等救援。</blockquote>
+          <p>
+            逃生时绝不乘坐电梯，不返回火场拿物品。未成年人发现火情时，首要任务是提醒家人、远离危险并从安全位置拨打
+            119；不要独自逞强扑救已经扩大的火灾。
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer-note">消防逃生大挑战 · 所有情节均为课堂模拟</footer>
+  </div>
+
+  <div class="result-modal" id="resultModal" role="dialog" aria-modal="true" aria-labelledby="resultTitle">
+    <div class="result-card">
+      <div class="result-icon" aria-hidden="true">🧭</div>
+      <h2 id="resultTitle">逃生判断完成</h2>
+      <p id="resultMessage"></p>
+      <div class="result-stats">
+        <div class="result-stat"><strong id="resultScore">0/4</strong><span>一次选对</span></div>
+        <div class="result-stat"><strong id="resultStars">★★★</strong><span>安全星</span></div>
+        <div class="result-stat"><strong id="resultLevel">稳健</strong><span>判断等级</span></div>
+      </div>
+      <div class="result-actions">
+        <button class="btn secondary" type="button" id="modalRestart">再挑战一次</button>
+        <a class="btn" href="report119.html">进入模拟报警 →</a>
+        <a class="btn ghost" href="index.html">返回首页</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const storage = window.FireClassroom;
+      const scenes = [
+        {
+          visual: "smoke",
+          emoji: "🍳",
+          visualTitle: "厨房出现浓烟",
+          visualCaption: "你在客厅先发现了异常。",
+          tag: "厨房火情",
+          title: "你在客厅发现厨房冒出浓烟，应该怎么做？",
+          text: "浓烟可能意味着火势正在扩大，不能只凭好奇心跑进去查看。",
+          choices: [
+            "跑进厨房，自己拿水扑灭",
+            "提醒家人，远离危险，从安全路线撤离并拨打 119",
+            "关上厨房门，继续在客厅看电视",
+          ],
+          correct: 1,
+          why: "发现明显浓烟时，不要贸然进入。先提醒家人，远离危险并从安全路线撤离，在安全位置拨打 119。",
+        },
+        {
+          visual: "hot",
+          emoji: "🚪",
+          visualTitle: "门外浓烟，门把发烫",
+          visualCaption: "逃生通道已经被烟火威胁。",
+          tag: "浓烟避险",
+          title: "你准备开门逃生，却发现门把明显发烫，门外有大量浓烟。应该怎么做？",
+          text: "发烫的门和门缝浓烟说明门外很危险，此时不能直接冲出去。",
+          choices: [
+            "立刻开门，低头冲进楼道",
+            "关好房门，用湿毛巾或衣物堵住门缝，拨打 119 并发出求救信号",
+            "躲进衣柜里，保持完全安静",
+          ],
+          correct: 1,
+          why: "不要贸然开门。关好房门、堵住门缝能减少烟雾进入；拨打 119 说清被困位置，并到可安全呼救的位置挥动鲜艳衣物或使用手电筒。",
+        },
+        {
+          visual: "safe",
+          emoji: "🏘️",
+          visualTitle: "已经安全撤到楼下",
+          visualCaption: "现在最重要的是清点人员并报警。",
+          tag: "撤离之后",
+          title: "你沿着没有浓烟的疏散楼梯安全来到楼下，接下来最应该做什么？",
+          text: "手机、书包或玩具都不能成为返回危险区域的理由。",
+          choices: [
+            "返回房间拿手机和书包",
+            "到安全集合点，提醒家人不要重返火场，并拨打 119 说明情况",
+            "乘坐电梯回到楼上确认情况",
+          ],
+          correct: 1,
+          why: "撤离后不返回火场，不乘坐电梯。到安全地点清点家人、拨打 119，并为消防车让出通道。",
+        },
+        {
+          visual: "safe",
+          emoji: "☎️",
+          visualTitle: "拨打 119 报警",
+          visualCaption: "让接警员在最短时间内听懂现场。",
+          tag: "清楚报警",
+          title: "拨通 119 后，下面哪种说法最有用？",
+          text: "报警不是只说“着火了”，而是要让救援人员知道去哪里、发生了什么。",
+          choices: [
+            "“着火了，你们快来！”然后立即挂断",
+            "说清详细地址、起火位置、火势烟雾、是否有人被困，并留下联系电话",
+            "先拍一段视频发到群里，再决定是否报警",
+          ],
+          correct: 1,
+          why: "报警要说明详细地址、起火位置和火情、是否有人被困以及回拨方式。说完后不要擅自挂断，按接警员提示继续回答。",
+        },
+      ];
+
+      let current = 0;
+      let score = 0;
+      let firstAttempt = true;
+      let locked = false;
+
+      const visual = document.getElementById("storyVisual");
+      const choicesEl = document.getElementById("choices");
+      const answerBox = document.getElementById("answerBox");
+      const nextButton = document.getElementById("nextButton");
+
+      function renderScene() {
+        const scene = scenes[current];
+        firstAttempt = true;
+        locked = false;
+        visual.className = `story-visual ${scene.visual}`;
+        document.getElementById("storyStep").textContent = `第 ${current + 1} 关 / 共 ${scenes.length} 关`;
+        document.getElementById("storyEmoji").textContent = scene.emoji;
+        document.getElementById("storyTitle").textContent = scene.visualTitle;
+        document.getElementById("storyCaption").textContent = scene.visualCaption;
+        document.getElementById("sceneTag").textContent = scene.tag;
+        document.getElementById("questionTitle").textContent = scene.title;
+        document.getElementById("questionText").textContent = scene.text;
+        answerBox.className = "answer-box";
+        nextButton.textContent = current === scenes.length - 1 ? "查看成绩 →" : "下一关 →";
+
+        const progressItems = [...document.querySelectorAll("#stepProgress span")];
+        progressItems.forEach((item, index) => {
+          item.className = index < current ? "done" : index === current ? "current" : "";
+        });
+
+        choicesEl.innerHTML = "";
+        scene.choices.forEach((choice, index) => {
+          const button = document.createElement("button");
+          button.className = "choice-btn";
+          button.type = "button";
+          button.innerHTML = `
+            <span class="choice-key">${String.fromCharCode(65 + index)}</span>
+            <span>${storage.escapeHtml(choice)}</span>`;
+          button.addEventListener("click", () => chooseAnswer(index));
+          choicesEl.appendChild(button);
+        });
+      }
+
+      function chooseAnswer(index) {
+        if (locked) return;
+        locked = true;
+        const scene = scenes[current];
+        const isCorrect = index === scene.correct;
+        const buttons = [...choicesEl.querySelectorAll(".choice-btn")];
+
+        buttons.forEach((button, buttonIndex) => {
+          button.disabled = true;
+          if (buttonIndex === scene.correct) button.classList.add("correct");
+          if (buttonIndex === index && !isCorrect) button.classList.add("wrong");
+        });
+
+        if (isCorrect && firstAttempt) score += 1;
+        firstAttempt = false;
+        answerBox.className = `answer-box show ${isCorrect ? "ok" : "bad"}`;
+        document.getElementById("answerTitle").textContent = isCorrect
+          ? "这个判断是对的"
+          : `这次没有选对，正确做法是 ${String.fromCharCode(65 + scene.correct)}`;
+        document.getElementById("answerText").textContent = scene.why;
+      }
+
+      function finishGame() {
+        const completed = score >= 3;
+        storage.completeGame("escape", { score, total: scenes.length });
+        document.getElementById("resultScore").textContent = `${score}/4`;
+        document.getElementById("resultTitle").textContent = score === 4 ? "逃生判断全部正确" : "逃生判断完成";
+        document.getElementById("resultMessage").textContent = score === 4
+          ? "你抓住了“通道安全就撤、浓烟堵路就关门避险”的关键区别。"
+          : "记住：逃生要看现场条件，不能只靠一个固定动作。可以回到答错的一关，再说一遍正确理由。";
+        document.getElementById("resultStars").textContent = completed ? (score === 4 ? "★★★" : "★★☆") : "★☆☆";
+        document.getElementById("resultLevel").textContent = score === 4 ? "清醒" : score === 3 ? "稳健" : "需复习";
+        document.getElementById("resultModal").classList.add("open");
+        if (completed) storage.confetti();
+      }
+
+      nextButton.addEventListener("click", () => {
+        if (!locked) return;
+        if (current === scenes.length - 1) {
+          finishGame();
+          return;
+        }
+        current += 1;
+        renderScene();
+      });
+
+      function restart() {
+        current = 0;
+        score = 0;
+        document.getElementById("resultModal").classList.remove("open");
+        renderScene();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      document.getElementById("restartButton").addEventListener("click", restart);
+      document.getElementById("modalRestart").addEventListener("click", restart);
+      renderScene();
+    });
+  </script>
+</body>
+</html>
