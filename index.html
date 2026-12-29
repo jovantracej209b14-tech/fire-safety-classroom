@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="面向青少年的冬季家庭消防安全互动课堂：隐患排查、逃生选择、119模拟报警与知识问答。">
+  <title>消防小卫士｜冬季家庭安全互动课堂</title>
+  <link rel="stylesheet" href="assets/styles.css">
+  <script src="assets/common.js" defer></script>
+</head>
+<body data-page="home">
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="index.html" aria-label="返回消防小卫士首页">
+        <span class="brand-mark" aria-hidden="true">🔥</span>
+        <span class="brand-text">
+          <strong>消防小卫士</strong>
+          <span>冬季家庭安全互动课堂</span>
+        </span>
+      </a>
+      <nav class="topnav" aria-label="课堂导航">
+        <a class="nav-link" href="hazards.html">隐患排查</a>
+        <a class="nav-link" href="escape.html">逃生挑战</a>
+        <a class="nav-link" href="report119.html">模拟报警</a>
+        <a class="nav-link" href="quiz.html">知识问答</a>
+      </nav>
+      <div class="top-actions">
+        <button class="icon-btn" type="button" data-fullscreen aria-label="进入全屏" title="进入全屏">⛶</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">离线互动课堂</p>
+          <h1>把消防安全<br>变成能记住的选择</h1>
+          <p class="lead">
+            不靠背诵大段知识，而是让孩子在找隐患、做判断、模拟报警和即时问答中，
+            练习“预防—逃生—求救”三个关键动作。
+          </p>
+          <div class="hero-badges">
+            <span class="pill">建议 15—20 分钟</span>
+            <span class="pill">4 个互动关卡</span>
+            <span class="pill">电脑 / 平板 / 手机</span>
+            <span class="pill ok">无需联网</span>
+          </div>
+        </div>
+        <div class="hero-visual" aria-hidden="true">
+          <div class="hero-shield">🛡️</div>
+          <div class="hero-note">模拟课堂场景 · 页面不会拨打真实 119</div>
+        </div>
+      </section>
+
+      <section class="section" id="games">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">选择关卡</p>
+            <h2>四个小游戏，一条完整的安全链</h2>
+          </div>
+          <p>按顺序完成效果最好：先学会预防，再练习逃生，最后学会清楚地求助。</p>
+        </div>
+
+        <div class="game-grid">
+          <a class="game-card" href="hazards.html" style="--accent-soft:#fff0c8" data-game-card="hazards">
+            <span class="game-icon" aria-hidden="true">🏠</span>
+            <span class="game-content">
+              <h3>家庭消防隐患排查员</h3>
+              <p>在客厅、卧室、厨房和楼道里找出 5 处隐藏火险。</p>
+              <span class="game-meta">
+                <span class="pill">约 3 分钟</span>
+                <span class="pill" data-status="hazards">待挑战</span>
+              </span>
+            </span>
+            <span class="game-arrow" aria-hidden="true">→</span>
+          </a>
+
+          <a class="game-card" href="escape.html" style="--accent-soft:#e0f2ef" data-game-card="escape">
+            <span class="game-icon" aria-hidden="true">🚪</span>
+            <span class="game-content">
+              <h3>消防逃生大挑战</h3>
+              <p>面对厨房冒烟、门外浓烟和报警选择，做出安全判断。</p>
+              <span class="game-meta">
+                <span class="pill">约 4 分钟</span>
+                <span class="pill" data-status="escape">待挑战</span>
+              </span>
+            </span>
+            <span class="game-arrow" aria-hidden="true">→</span>
+          </a>
+
+          <a class="game-card" href="report119.html" style="--accent-soft:#e4f0fb" data-game-card="report119">
+            <span class="game-icon" aria-hidden="true">☎️</span>
+            <span class="game-content">
+              <h3>119 模拟报警</h3>
+              <p>和模拟接警员对话，把地址、火情、被困人员和回拨方式说清楚。</p>
+              <span class="game-meta">
+                <span class="pill">约 3 分钟</span>
+                <span class="pill" data-status="report119">待挑战</span>
+              </span>
+            </span>
+            <span class="game-arrow" aria-hidden="true">→</span>
+          </a>
+
+          <a class="game-card" href="quiz.html" style="--accent-soft:#ffe6db" data-game-card="quiz">
+            <span class="game-icon" aria-hidden="true">⚡</span>
+            <span class="game-content">
+              <h3>消防知识快问快答</h3>
+              <p>10 道情景题即时反馈，最后生成“预防 / 逃生 / 报警”掌握图。</p>
+              <span class="game-meta">
+                <span class="pill">约 5 分钟</span>
+                <span class="pill" data-status="quiz">待挑战</span>
+              </span>
+            </span>
+            <span class="game-arrow" aria-hidden="true">→</span>
+          </a>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="progress-summary">
+          <div class="progress-ring" id="progressRing" aria-label="已完成 0 个关卡">
+            <strong id="progressCount">0/4</strong>
+          </div>
+          <div>
+            <h2 style="margin-bottom:7px;font-size:24px">课堂通关进度</h2>
+            <div class="progress-bar" aria-hidden="true"><span id="progressFill"></span></div>
+            <p id="progressText" style="margin:12px 0 0;color:rgba(255,255,255,.72)">
+              从一个关卡开始，完成后回到这里会留下记录。
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">课堂流程</p>
+            <h2>先讲 3 句话，再让孩子动手</h2>
+          </div>
+        </div>
+        <div class="class-flow">
+          <article class="flow-step">
+            <h3>先问一个真实问题</h3>
+            <p>“冬天家里哪些东西最容易惹火？”收集回答后，打开隐患排查游戏。</p>
+          </article>
+          <article class="flow-step">
+            <h3>让孩子上台做选择</h3>
+            <p>逃生和报警环节可邀请一位同学操作，其他同学说明为什么这样选。</p>
+          </article>
+          <article class="flow-step">
+            <h3>最后用问答收束</h3>
+            <p>完成 10 题快问快答，根据主题掌握图回顾最容易出错的一点。</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="safety-strip">
+          <blockquote>小火快跑，浓烟关门。</blockquote>
+          <p>
+            有安全路线时及时撤离；逃生路线被烟火封锁时，关门避险、堵住门缝、拨打 119 并发出求救信号。
+            本套页面用于课堂教学，不替代消防部门正式培训。
+          </p>
+        </div>
+      </section>
+
+      <div style="display:flex;justify-content:center;margin-top:26px">
+        <button class="btn ghost" type="button" id="resetProgress">清除本机课堂进度</button>
+      </div>
+    </main>
+
+    <footer class="footer-note">
+      消防小卫士 · 冬季家庭消防安全互动课堂｜离线单机版
+    </footer>
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const storage = window.FireClassroom;
+
+      function updateProgress() {
+        const progress = storage.readProgress();
+        const gameIds = ["hazards", "escape", "report119", "quiz"];
+        const completed = gameIds.filter((id) => progress[id] && progress[id].completed);
+        const percentage = (completed.length / gameIds.length) * 100;
+
+        document.getElementById("progressCount").textContent = `${completed.length}/4`;
+        document.getElementById("progressFill").style.width = `${percentage}%`;
+        document.getElementById("progressRing").style.setProperty("--progress", `${percentage * 3.6}deg`);
+        document.getElementById("progressRing").setAttribute("aria-label", `已完成 ${completed.length} 个关卡`);
+        document.getElementById("progressText").textContent =
+          completed.length === 0
+            ? "从一个关卡开始，完成后回到这里会留下记录。"
+            : completed.length === 4
+              ? "四个关卡全部完成。可以请一位同学用自己的话总结三个关键动作。"
+              : `已完成 ${completed.length} 个关卡，还剩 ${4 - completed.length} 个。`;
+
+        gameIds.forEach((id) => {
+          const badge = document.querySelector(`[data-status="${id}"]`);
+          const card = document.querySelector(`[data-game-card="${id}"]`);
+          const done = Boolean(progress[id] && progress[id].completed);
+          badge.textContent = done ? "已完成 ✓" : "待挑战";
+          badge.classList.toggle("ok", done);
+          card.setAttribute("aria-label", `${storage.GAME_NAMES[id]}，${done ? "已完成" : "待挑战"}`);
+        });
+      }
+
+      document.getElementById("resetProgress").addEventListener("click", () => {
+        if (window.confirm("确定清除这台设备上的四个关卡记录吗？")) {
+          storage.resetProgress();
+          updateProgress();
+          storage.toast("课堂进度已清除");
+        }
+      });
+
+      document.addEventListener("fire-progress-updated", updateProgress);
+      window.addEventListener("storage", updateProgress);
+      updateProgress();
+    });
+  </script>
+</body>
+</html>
