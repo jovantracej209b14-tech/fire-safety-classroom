@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>消防知识快问快答｜消防小卫士</title>
+  <link rel="stylesheet" href="assets/styles.css">
+  <script src="assets/common.js" defer></script>
+</head>
+<body data-page="quiz">
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">🔥</span>
+        <span class="brand-text">
+          <strong>消防小卫士</strong>
+          <span>冬季家庭安全互动课堂</span>
+        </span>
+      </a>
+      <nav class="topnav" aria-label="课堂导航">
+        <a class="nav-link" href="hazards.html">隐患排查</a>
+        <a class="nav-link" href="escape.html">逃生挑战</a>
+        <a class="nav-link" href="report119.html">模拟报警</a>
+        <a class="nav-link" href="quiz.html" data-nav="quiz">知识问答</a>
+      </nav>
+      <div class="top-actions">
+        <button class="icon-btn" type="button" data-fullscreen aria-label="进入全屏" title="进入全屏">⛶</button>
+      </div>
+    </header>
+
+    <main>
+      <div class="page-heading" style="max-width:940px;margin-left:auto;margin-right:auto">
+        <div>
+          <p class="eyebrow">关卡 04 · 巩固迁移</p>
+          <h1>消防知识快问快答</h1>
+          <p>10 道生活情景题。每题只选一次，立刻看到原因；完成后会生成“预防、逃生、报警”三类掌握图。</p>
+        </div>
+        <div class="page-tools">
+          <a class="btn secondary" href="index.html">返回首页</a>
+        </div>
+      </div>
+
+      <section class="quiz-wrap">
+        <div class="quiz-top">
+          <div class="quiz-progress" aria-hidden="true"><span id="quizProgress"></span></div>
+          <span class="quiz-count" id="quizCount">第 1 题 / 共 10 题</span>
+        </div>
+
+        <article class="panel quiz-card">
+          <span class="question-topic" id="questionTopic">预防</span>
+          <h2 id="questionTitle"></h2>
+          <div class="quiz-options" id="quizOptions"></div>
+          <div class="quiz-feedback" id="quizFeedback">
+            <strong id="feedbackTitle"></strong>
+            <p id="feedbackText"></p>
+            <div class="quiz-next">
+              <button class="btn dark" type="button" id="nextQuestion">下一题 →</button>
+            </div>
+          </div>
+        </article>
+        <p class="quiz-note">不会的题不用猜。先抓关键词：可燃物、通道、门把温度、被困人员。</p>
+      </section>
+    </main>
+
+    <footer class="footer-note">消防知识快问快答 · 每道题都会即时解释</footer>
+  </div>
+
+  <div class="result-modal" id="resultModal" role="dialog" aria-modal="true" aria-labelledby="resultTitle">
+    <div class="result-card">
+      <div class="result-icon" aria-hidden="true">⚡</div>
+      <h2 id="resultTitle">快问快答完成</h2>
+      <p id="resultMessage"></p>
+      <div class="result-stats">
+        <div class="result-stat"><strong id="resultScore">0/10</strong><span>答对题数</span></div>
+        <div class="result-stat"><strong id="resultPercent">0%</strong><span>正确率</span></div>
+        <div class="result-stat"><strong id="resultWeak">暂无</strong><span>需再巩固</span></div>
+      </div>
+      <div class="topic-bars" id="topicBars"></div>
+      <div class="result-actions">
+        <button class="btn secondary" type="button" id="restartQuiz">再答一轮</button>
+        <a class="btn ghost" href="index.html">返回课堂首页</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const storage = window.FireClassroom;
+      const questions = [
+        {
+          topic: "预防",
+          title: "刚洗完的毛巾搭在取暖器上，想把水分烘干。哪种做法正确？",
+          options: [
+            "短时间烘一下没关系",
+            "移开毛巾，取暖器周围不堆放可燃物",
+            "只要有人看着就可以",
+          ],
+          correct: 1,
+          explanation: "衣物、毛巾、窗帘等可燃物不能覆盖或靠近热源。取暖器表面温度高，短时间接触也可能引燃。",
+        },
+        {
+          topic: "预防",
+          title: "一个插线板上同时接着取暖器、电热水壶、吹风机等大功率电器。最大的风险是什么？",
+          options: [
+            "插头颜色会变旧",
+            "线路可能过载发热，引发火灾",
+            "电器会更快充满电",
+          ],
+          correct: 1,
+          explanation: "多个大功率电器集中在同一线路上可能使线路过载。应分路使用，不串联插线板。",
+        },
+        {
+          topic: "预防",
+          title: "关于电热毯和电热用品，下面哪种做法更安全？",
+          options: [
+            "折叠起来也能正常通电",
+            "按产品说明使用，不折叠通电，离开时及时断电",
+            "只要没闻到焦味就能一直开着",
+          ],
+          correct: 1,
+          explanation: "电热用品要遵守产品说明。折叠、覆盖、线路老化或长时间无人看管都可能增加风险；破损或老化后应停用。",
+        },
+        {
+          topic: "预防",
+          title: "油锅突然起火，下面哪种做法是危险的？",
+          options: [
+            "直接泼一盆水",
+            "立即告诉成人；无法安全处置时撤离并拨打 119",
+            "在不冒险的前提下，由成人关闭热源并用锅盖或灭火毯覆盖",
+          ],
+          correct: 0,
+          explanation: "水接触高温油可能瞬间汽化，使燃油飞溅、火势扩大。未成年人不要自行处理扩大中的油锅火情，应先提醒成人并撤离到安全位置。",
+        },
+        {
+          topic: "逃生",
+          title: "准备开门逃生时，门把明显发烫，门缝已有浓烟进入。应该怎么做？",
+          options: [
+            "立刻打开门，向楼道快速冲出去",
+            "关好房门、堵住门缝，拨打 119，并从安全窗口发出求救信号",
+            "从窗户抓着床单爬下去",
+          ],
+          correct: 1,
+          explanation: "发烫的门把和门缝浓烟说明门外很危险，不要贸然开门。关门、堵缝、报警和发出求救信号更安全，也不能盲目攀爬跳楼。",
+        },
+        {
+          topic: "逃生",
+          title: "打开房门后，楼道没有明显浓烟，疏散楼梯也畅通。你该走哪条路？",
+          options: [
+            "乘电梯更快下楼",
+            "沿疏散楼梯迅速撤离，并提醒沿途家人",
+            "先回房间收拾书包再走",
+          ],
+          correct: 1,
+          explanation: "有安全逃生路线时要及时撤离，沿疏散楼梯离开；火灾时不能乘坐电梯，也不要为拿物品耽误时间。",
+        },
+        {
+          topic: "逃生",
+          title: "你已经撤到楼下，突然想起平板电脑还在客厅。最安全的做法是什么？",
+          options: [
+            "趁火还不大，马上回去拿",
+            "留在安全区域，不返回火场，并提醒其他人也不要进入",
+            "让另一个人替自己回去",
+          ],
+          correct: 1,
+          explanation: "撤离后绝不返回火场，也不要让别人替自己返回。物品不能替代生命。",
+        },
+        {
+          topic: "报警",
+          title: "拨通 119 后，下面哪组信息最能帮助救援人员快速行动？",
+          options: [
+            "只说自己很害怕，马上挂断",
+            "详细地址、起火位置和火情、是否有人被困、回拨方式",
+            "先发定位给朋友，再等朋友转发",
+          ],
+          correct: 1,
+          explanation: "119 报警应说清详细地址、起火位置、燃烧物和火势烟雾、是否有人被困，并留下联系方式。不要擅自挂断。",
+        },
+        {
+          topic: "报警",
+          title: "家人逃出后没看见另一位亲戚，你不确定屋内是否有人被困。报警时应该怎么说？",
+          options: [
+            "直接说屋里肯定没人",
+            "如实说“目前不能确认是否有人被困”，并说明可能的位置",
+            "这个问题不重要，不用告诉接警员",
+          ],
+          correct: 1,
+          explanation: "不确定时不要猜。清楚说明“无法确认是否有人被困”同样是有价值的报警信息。",
+        },
+        {
+          topic: "报警",
+          title: "课堂演练时，可以直接拨打真实的 119 吗？",
+          options: [
+            "可以，打过去说明是练习就行",
+            "不可以，只使用课堂模拟；随意拨打会占用真实紧急资源",
+            "人少的时候可以试一下",
+          ],
+          correct: 1,
+          explanation: "119 是真实紧急报警电话，不能用来演练或开玩笑。课堂报警应使用模拟页面、角色扮演或明确断开通信的模拟设备。",
+        },
+      ];
+
+      let current = 0;
+      let score = 0;
+      let locked = false;
+      const byTopic = {
+        预防: { correct: 0, total: 0 },
+        逃生: { correct: 0, total: 0 },
+        报警: { correct: 0, total: 0 },
+      };
+
+      const optionsEl = document.getElementById("quizOptions");
+      const feedbackEl = document.getElementById("quizFeedback");
+      const nextButton = document.getElementById("nextQuestion");
+
+      function renderQuestion() {
+        locked = false;
+        const question = questions[current];
+        document.getElementById("questionTopic").textContent = question.topic;
+        document.getElementById("questionTitle").textContent = question.title;
+        document.getElementById("quizCount").textContent = `第 ${current + 1} 题 / 共 ${questions.length} 题`;
+        document.getElementById("quizProgress").style.width = `${(current / questions.length) * 100}%`;
+        feedbackEl.className = "quiz-feedback";
+        nextButton.textContent = current === questions.length - 1 ? "查看学习报告 →" : "下一题 →";
+
+        optionsEl.innerHTML = "";
+        question.options.forEach((option, index) => {
+          const button = document.createElement("button");
+          button.className = "quiz-option";
+          button.type = "button";
+          button.innerHTML = `
+            <span class="choice-key">${String.fromCharCode(65 + index)}</span>
+            <span>${storage.escapeHtml(option)}</span>`;
+          button.addEventListener("click", () => chooseAnswer(index));
+          optionsEl.appendChild(button);
+        });
+      }
+
+      function chooseAnswer(index) {
+        if (locked) return;
+        locked = true;
+        const question = questions[current];
+        const isCorrect = index === question.correct;
+        const buttons = [...optionsEl.querySelectorAll(".quiz-option")];
+
+        byTopic[question.topic].total += 1;
+        if (isCorrect) {
+          score += 1;
+          byTopic[question.topic].correct += 1;
+        }
+
+        buttons.forEach((button, buttonIndex) => {
+          button.disabled = true;
+          if (buttonIndex === question.correct) button.classList.add("correct");
+          if (buttonIndex === index && !isCorrect) button.classList.add("wrong");
+        });
+
+        document.getElementById("quizProgress").style.width = `${((current + 1) / questions.length) * 100}%`;
+        document.getElementById("feedbackTitle").textContent = isCorrect
+          ? "✓ 判断正确"
+          : `正确答案是 ${String.fromCharCode(65 + question.correct)}`;
+        document.getElementById("feedbackText").textContent = question.explanation;
+        feedbackEl.classList.add("show");
+      }
+
+      function showReport() {
+        const percentage = Math.round((score / questions.length) * 100);
+        const topicRows = Object.entries(byTopic)
+          .map(([topic, data]) => {
+            const rate = data.total ? Math.round((data.correct / data.total) * 100) : 0;
+            return { topic, ...data, rate };
+          })
+          .sort((a, b) => a.rate - b.rate);
+
+        const weakest = topicRows[0].rate < 100 ? topicRows[0].topic : "暂无";
+        storage.completeGame("quiz", { score, total: questions.length, byTopic });
+
+        document.getElementById("resultScore").textContent = `${score}/10`;
+        document.getElementById("resultPercent").textContent = `${percentage}%`;
+        document.getElementById("resultWeak").textContent = weakest;
+        document.getElementById("resultTitle").textContent = percentage >= 90
+          ? "消防知识掌握得很稳"
+          : percentage >= 70
+            ? "关键知识基本掌握"
+            : "找到了需要复习的主题";
+        document.getElementById("resultMessage").textContent = percentage >= 90
+          ? "你不只会记答案，也能根据“是否安全、是否有烟、是否有人被困”判断行动。"
+          : "优先回看正确率最低的主题和对应题目解释，再回到对应小游戏练一次。";
+
+        const bars = document.getElementById("topicBars");
+        bars.innerHTML = topicRows
+          .map(
+            (row) => `
+              <div class="topic-row">
+                <span>${row.topic}</span>
+                <div class="topic-track"><span style="width:${row.rate}%"></span></div>
+                <span>${row.correct}/${row.total}</span>
+              </div>`,
+          )
+          .join("");
+
+        document.getElementById("resultModal").classList.add("open");
+        if (percentage >= 70) storage.confetti();
+      }
+
+      nextButton.addEventListener("click", () => {
+        if (!locked) return;
+        if (current === questions.length - 1) {
+          showReport();
+          return;
+        }
+        current += 1;
+        renderQuestion();
+      });
+
+      document.getElementById("restartQuiz").addEventListener("click", () => {
+        current = 0;
+        score = 0;
+        Object.values(byTopic).forEach((topic) => {
+          topic.correct = 0;
+          topic.total = 0;
+        });
+        document.getElementById("resultModal").classList.remove("open");
+        renderQuestion();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+
+      renderQuestion();
+    });
+  </script>
+</body>
+</html>
